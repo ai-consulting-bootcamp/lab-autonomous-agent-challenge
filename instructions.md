@@ -6,44 +6,85 @@
 > request back into this repository. An AI reviewer will check your PR against `rubric.md` and
 > leave feedback directly on the PR. See `README.md` for the full workflow.
 
-## Learning Goal
+**Scenario**  
+You've learned RAG, LangChain, LangGraph, and n8n. Now it's time to apply everything you've learned to design a real-world autonomous agent. You're an AI consultant tasked with scoping a project for a client. You need to select the right technologies, define the scope, assess risks, and create a project plan. This lab focuses on planning and design - the critical first step before building.
 
-You will build one Autonomous Agent Challenge workflow path and prove data moves from input to output correctly.
+**Learning Objectives**
+- [ ] Apply technology selection framework to choose the right tools for a use case
+- [ ] Scope an AI agent project from idea to MVP
+- [ ] Assess risks and define mitigation strategies
+- [ ] Create a comprehensive project plan
+- [ ] (Optional) Build a minimal prototype to validate feasibility
 
-## Working Context
+**Estimated Time:** 60-90 minutes (planning), +30-60 minutes (optional implementation)
 
-This lab turns a manual handoff into a small automated workflow.
-You define one input, one transformation, and one output a reviewer can inspect.
-Avoid broad automation. Prove the critical path first.
+**Prerequisites:**
+- [ ] Understanding of RAG concepts and implementation
+- [ ] Familiarity with LangChain and LangGraph
+- [ ] Experience with n8n workflows
+- [ ] Basic project planning skills
+- [ ] Understanding of AI agent architectures
 
-## Proof of Learning
+---
 
-Submit one `lab_proof.md` with the workflow export or configuration, one execution trace, one input payload, and one output record.
+## Core path
 
-## Pseudocode
+1. Complete **Part 1: Planning (Required)**.
+2. Complete **1. Use Case**.
+3. Complete **2. Technology Stack**.
+4. Complete **3. MVP Scope**.
+5. Complete **4. Risk Assessment**.
+6. Complete **5. Implementation Plan**.
+7. Complete **6. Success Metrics**.
 
-```text
-INPUT: source event, message, ticket, or payload
-DECIDE: required fields, routing rule, and destination
-BUILD: trigger -> transform -> action
-VERIFY: inspect one successful run and output artifact
-EXPLAIN: justify the mapping and operational risk
-```
+> **Work requirement:** The tips provide guidance and partial templates. They do not provide the complete solution. You must do the work, run the checks, and explain your own result.
 
-## Prompt Discipline
+## Introduction
 
-Use AI for review, debugging, or critique. Do not ask it to produce the final artifact or final answer.
+Building an autonomous agent isn't just about coding, it's also about making the right decisions:
+- **What problem are we solving?** (Use case selection)
+- **Which technologies fit?** (RAG? LangChain? LangGraph? n8n?)
+- **What's the minimum viable product?** (Scope definition)
+- **What could go wrong?** (Risk assessment)
+- **How do we build it?** (Implementation plan)
 
-```text
-Role: Workflow reviewer
-Task: Challenge my event-flow plan before I build or submit.
-Inputs: trigger, sample payload, destination schema, and proof plan.
-Constraints: Do not build the workflow for me. Find brittle mappings and missing checks.
-Output format: three workflow risks, two trace checks, and one simplification.
-Verification: Name the execution evidence that proves the workflow ran.
-```
+**This lab teaches you:**
+- How to systematically evaluate use cases for AI agents
+- How to select the right technology stack
+- How to scope projects from idea to MVP
+- How to identify and mitigate risks
+- How to create actionable project plans
 
-## Build
+**Why this matters:**
+- Real-world projects require careful planning before coding
+- Technology selection impacts cost, complexity, and success
+- Proper scoping prevents project overruns
+- Risk assessment helps avoid common pitfalls
+- Planning saves time and money in the long run
+
+**Success criteria:**
+- [ ] Selected a clear use case for an autonomous agent
+- [ ] Applied technology selection framework
+- [ ] Defined MVP scope with clear boundaries
+- [ ] Identified key risks and mitigation strategies
+- [ ] Created comprehensive project plan document
+- [ ] (Optional) Built minimal prototype demonstrating feasibility
+
+---
+
+## Reference Materials
+
+**Documentation:**
+- [LangChain Documentation](https://docs.langchain.com/)
+- [LangGraph Documentation](https://langchain-ai.github.io/langgraph/)
+- [n8n Documentation](https://docs.n8n.io/)
+- [RAG Best Practices](https://www.pinecone.io/learn/retrieval-augmented-generation/)
+
+**Project Planning:**
+- Review: the **Review and Project Preparation** lesson
+- Technology selection framework from module-3 lessons
+
+---
 
 ## Step-by-Step Instructions
 
@@ -51,9 +92,9 @@ Verification: Name the execution evidence that proves the workflow ran.
 
 #### Step 1: Select a Use Case
 
-Do: Choose a real-world problem that an autonomous agent could solve. Tip: if you have a hard time getting started, ask an LLM to choose one for you.
+**Objective:** Choose a real-world problem that an autonomous agent could solve. Tip: if you have a hard time getting started, ask an LLM to choose one for you.
 
-Do:
+**What to do:**
 1. **Review use case options** (or propose your own):
 
 **Option A: Customer Support Agent**
@@ -83,37 +124,37 @@ Do:
 2. **Select one use case** and document:
    - **Problem statement:** What problem does this solve?
    - **Target users:** Who will use this agent?
-   - Verify: How do we know it's working?
+   - **Success criteria:** How do we know it's working?
    - **Current process:** How is this done manually today?
 
 ---
 
 #### Step 2: Apply Technology Selection Framework
 
-Do: Determine which technologies are needed for your use case.
+**Objective:** Determine which technologies are needed for your use case.
 
-Do:
+**What to do:**
 1. **Answer these questions for your use case:**
 
 **Does it need external knowledge?**
-- [ ] Yes to Needs RAG
-- [ ] No to Can use LLM knowledge only
+- [ ] Yes → Needs RAG
+- [ ] No → Can use LLM knowledge only
 
 **Does it need to interact with external systems?**
-- [ ] Yes to Needs tools/integrations (LangChain tools or n8n)
-- [ ] No to Can be standalone
+- [ ] Yes → Needs tools/integrations (LangChain tools or n8n)
+- [ ] No → Can be standalone
 
 **Does it need multi-step reasoning?**
-- [ ] Yes to Consider LangGraph for structured workflows
-- [ ] No to Simple LangChain agent might suffice
+- [ ] Yes → Consider LangGraph for structured workflows
+- [ ] No → Simple LangChain agent might suffice
 
 **Does it need to integrate with business systems?**
-- [ ] Yes to n8n for orchestration and integrations
-- [ ] No to Can be standalone Python application
+- [ ] Yes → n8n for orchestration and integrations
+- [ ] No → Can be standalone Python application
 
 **Does it need to be autonomous (run without human input)?**
-- [ ] Yes to Needs scheduling, error handling, monitoring
-- [ ] No to Can be on-demand only
+- [ ] Yes → Needs scheduling, error handling, monitoring
+- [ ] No → Can be on-demand only
 
 2. **Document your technology stack:**
    - **Core LLM:** (OpenAI, Anthropic, etc.)
@@ -131,9 +172,9 @@ Do:
 
 #### Step 3: Define MVP Scope
 
-Do: Define the minimum viable product - the smallest version that delivers value.
+**Objective:** Define the minimum viable product - the smallest version that delivers value.
 
-Do:
+**What to do:**
 1. **List all possible features** for your agent (brainstorm everything)
 
 2. **Categorize features:**
@@ -147,6 +188,9 @@ Do:
    - **Success metrics:** How will you measure MVP success?
 
 **Example MVP scope:**
+<details>
+<summary>Show code for this step (code)</summary>
+
 ```
 MVP Features:
 - Answer questions from knowledge base (RAG)
@@ -163,13 +207,15 @@ Out of Scope (v2+):
 - Integration with CRM
 ```
 
+</details>
+
 ---
 
 #### Step 4: Assess Risks and Mitigation
 
-Do: Identify potential problems and plan how to address them.
+**Objective:** Identify potential problems and plan how to address them.
 
-Do:
+**What to do:**
 1. **Identify risks** in these categories:
 
 **Technical Risks:**
@@ -197,30 +243,35 @@ Do:
    - **Mitigation strategy:** How will you prevent or handle it?
 
 **Example risk assessment:**
+<details>
+<summary>Show code for this step (code)</summary>
+
 ```
 Risk: High API costs from excessive LLM calls
 Probability: Medium
 Impact: High
-Mitigation:
+Mitigation: 
 - Implement caching for common queries
 - Use cheaper models for simple tasks
 - Set up cost monitoring and alerts
 - Optimize prompts to reduce token usage
 ```
 
+</details>
+
 ---
 
 #### Step 5: Create Project Plan
 
-Do: Document your complete project plan.
+**Objective:** Document your complete project plan.
 
-Do:
+**What to do:**
 1. **Create a project plan document** with these sections:
 
 **Project Overview:**
 - Use case description
 - Target users
-- Verification criteria
+- Success criteria
 
 **Technology Stack:**
 - Selected technologies
@@ -254,6 +305,9 @@ Do:
 
 2. **Use this template structure:**
 
+<details>
+<summary>Show code for this step (markdown)</summary>
+
 ```markdown
 # Autonomous Agent Project Plan
 
@@ -276,15 +330,17 @@ Do:
 [How will you measure success?]
 ```
 
+</details>
+
 ---
 
 ### Part 2: Optional Simple Implementation
 
 #### Step 6: Build Minimal Prototype
 
-Do: Create a simple prototype to validate your plan.
+**Objective:** Create a simple prototype to validate your plan.
 
-Do:
+**What to do:**
 1. **Choose the simplest possible implementation** of your MVP:
    - Use the most basic version of each technology
    - Focus on core functionality only
@@ -316,12 +372,16 @@ Do:
 
 ## Submission Guidelines
 
+Submit one `lab_proof.md` with the code or workflow export, one run or query with its input, the evidence it produced, the final output, and one failure or limitation you hit.
+
+- Make `lab_proof.md` the entry point for the reviewer.
+- Keep supporting files next to it and link them from `lab_proof.md`.
 
 ## Extension Activities (Optional)
 
 1. **Detailed technical design:**
-   - Create architecture overviews
-   - Design data movement
+   - Create architecture diagrams
+   - Design data flow
    - Specify API contracts
    - Define data models
 
@@ -364,7 +424,7 @@ Do:
 ## Troubleshooting
 
 **Issue:** Can't decide on use case
-- **Solution:** Start with a problem you understand well, choose something with clear verification criteria, pick a use case that's not too complex for your first project
+- **Solution:** Start with a problem you understand well, choose something with clear success criteria, pick a use case that's not too complex for your first project
 
 **Issue:** Technology selection unclear
 - **Solution:** Start simple (basic LangChain agent), add complexity only if needed, refer to module-3 lessons on when to use each technology, ask: "What's the simplest solution that works?"
@@ -378,23 +438,40 @@ Do:
 **Issue:** Project plan feels incomplete
 - **Solution:** That's okay - plans evolve, focus on the next phase in detail, leave later phases as high-level, update plan as you learn more
 
-## Verify
+## Progressive tips and templates
 
-The reviewer can inspect one run trace and see the observable output in the destination.
+Use this section after you try the core path.
 
-## Explain
+### Tip 1: Complete one checkpoint
 
-What is the first failure mode you would monitor if this workflow ran daily?
+Finish one task and record its evidence before you start the next task.
 
-## Submission Sanity Check
+### Tip 2: Open only the help for the current task
 
-Before you submit:
-- Keep only files for this lab.
-- Name files clearly.
-- Remove secrets, API keys, tokens, and unrelated data.
-- Make `lab_proof.md` the entry point for the reviewer.
+If the lab contains a collapsed code block, open the block for the current step. The block is a partial template. It is not the complete solution.
 
-## Optional Stretch
+### Tip 3: Ask for one missing piece
 
-- Add one operational control: retry handling, error notification, duplicate detection, audit logging, or a second route.
-- Create a small UI with vibecoding only if it safely submits or previews the workflow input. Deploy only if no credentials are exposed.
+If you are stuck, state the task, the result you expected, the result you observed, and the smallest check you tried.
+
+## Learning flow and CFU
+
+Use this workflow for the lab.
+
+1. Complete the core path before you start optional work.
+2. Work on one step at a time. Use a 20-minute work block.
+3. After each block, write one sentence: what changed, what you observed, or what you will check next.
+4. If you are stuck for 10 minutes, stop. Record the symptom, two possible causes, and the smallest next check.
+5. Use AI for explanation, review, or debugging. Keep the final code, evidence, and decisions in your own files.
+
+### CFU check
+
+Submit `lab_proof.md` with these five items:
+
+- The lab goal and the artifact that you changed.
+- One input or run and the evidence that it produced.
+- The final output.
+- One failure, limitation, or unanswered question.
+- One reusable rule for your next lab.
+
+Use short sentences. Name files, commands, inputs, and outputs. This check supports clear technical writing, focused task steps, and structured reflection.

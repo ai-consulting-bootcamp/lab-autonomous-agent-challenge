@@ -1,7 +1,5 @@
 # Architect the bot someone will actually pay for
 
-**Track:** Module 3 — Advanced agents & n8n · **When:** Week 5, Day 4 · **Status:** Required
-
 This repository contains everything you need for this lab.
 
 ## Files
